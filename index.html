@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KuCode - Build Tomorrow, Today</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./static/css/style.css">
 </head>
 <body>
@@ -135,24 +136,602 @@
             </div>
             <div class="card-grid">
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(58, 134, 255, 0.1);">💻</div>
+                    <div class="card-icon" data-icon="fundamentals" style="background: rgba(58, 134, 255, 0.1);"></div>
                     <h3>Programming Fundamentals</h3>
                     <p><strong>Level:</strong> Beginner<br>Learn coding basics through game creation and visual projects</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(0, 245, 255, 0.1);">🎯</div>
+                    <div class="card-icon" data-icon="gamedev" style="background: rgba(0, 245, 255, 0.1);"></div>
                     <h3>Game Development</h3>
                     <p><strong>Level:</strong> Intermediate<br>Design complete games with physics, scoring, and multiplayer features</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(176, 255, 54, 0.1);">🧠</div>
+                    <div class="card-icon" data-icon="ai" style="background: rgba(176, 255, 54, 0.1);"></div>
                     <h3>AI & Machine Learning</h3>
                     <p><strong>Level:</strong> Advanced<br>Build intelligent systems that learn and make predictions</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(251, 86, 7, 0.1);">🚀</div>
+                    <div class="card-icon" data-icon="webdev" style="background: rgba(251, 86, 7, 0.1);"></div>
                     <h3>Web Development</h3>
                     <p><strong>Level:</strong> Intermediate<br>Create responsive websites and web applications from scratch</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Tabs Section -->
+    <section id="curriculum" class="curriculum-tabs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Complete Curriculum</h2>
+                <p>Structured learning paths with age-appropriate content</p>
+            </div>
+            
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="programming">Programming Essentials</button>
+                    <button class="tab-btn" data-tab="webdev">Web Development</button>
+                    <button class="tab-btn" data-tab="gamedev">Game Development</button>
+                    <button class="tab-btn" data-tab="aiml">AI & Machine Learning</button>
+                </div>
+                
+                <!-- Programming Essentials Tab -->
+                <div id="programming" class="tab-content active">
+                    <div class="curriculum-overview">
+                        <div class="curriculum-image">
+                            <img src="./static/img/ElementOf%20Programing.jpg" alt="Programming Essentials">
+                        </div>
+                        <div class="curriculum-details">
+                            <div class="age-mapping">
+                                <h3>Age Group Mapping</h3>
+                                <table class="age-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Age Group</th>
+                                            <th>Curriculum Track</th>
+                                            <th>Learning Style</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>6-8 years</td>
+                                            <td>Scratch & Blockly</td>
+                                            <td>Visual, Game-based</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9-11 years</td>
+                                            <td>Scratch → Python Basics</td>
+                                            <td>Visual → Text Transition</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12-14 years</td>
+                                            <td>Python Fundamentals</td>
+                                            <td>Project-based Coding</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15-18 years</td>
+                                            <td>Advanced Python</td>
+                                            <td>Real-world Applications</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="framework-info">
+                                <h3>Framework & Tools</h3>
+                                <div class="framework-details">
+                                    <div class="framework-item">
+                                        <div class="framework-icon">S</div>
+                                        <div class="framework-text">
+                                            <h4>Scratch (MIT)</h4>
+                                            <p>Drag-and-drop programming for young learners</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">P</div>
+                                        <div class="framework-text">
+                                            <h4>Python</h4>
+                                            <p>Beginner-friendly text-based programming</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">B</div>
+                                        <div class="framework-text">
+                                            <h4>Blockly</h4>
+                                            <p>Visual programming blocks for logical thinking</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum-breakdown">
+                        <h3>12-Lesson Curriculum Breakdown</h3>
+                        <div class="lesson-grid">
+                            <div class="lesson-card">
+                                <div class="lesson-number">1</div>
+                                <h4>Computational Thinking</h4>
+                                <p>Learn problem-solving patterns without computers</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">2</div>
+                                <h4>Visual Programming Basics</h4>
+                                <p>Drag-and-drop coding with Scratch</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">3</div>
+                                <h4>Sequences & Loops</h4>
+                                <p>Understanding order and repetition in code</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">4</div>
+                                <h4>Conditionals & Logic</h4>
+                                <p>Making decisions in programs</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">5</div>
+                                <h4>Variables & Data</h4>
+                                <p>Storing and using information</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">6</div>
+                                <h4>Functions & Reusability</h4>
+                                <p>Creating reusable code blocks</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">7</div>
+                                <h4>Python Introduction</h4>
+                                <p>First steps with text-based coding</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">8</div>
+                                <h4>Basic Algorithms</h4>
+                                <p>Sorting and searching concepts</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">9</div>
+                                <h4>Debugging Skills</h4>
+                                <p>Finding and fixing errors in code</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">10</div>
+                                <h4>Project Planning</h4>
+                                <p>Designing a complete program</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">11</div>
+                                <h4>Code Organization</h4>
+                                <p>Best practices for clean code</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">12</div>
+                                <h4>Final Project Development</h4>
+                                <p>Building a complete program from scratch</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="capstone-project">
+                        <h3>Capstone Project</h3>
+                        <p>Students create a complete interactive program or game that demonstrates all core programming concepts learned throughout the module. The project is presented to peers and parents, showcasing problem-solving skills and creativity.</p>
+                    </div>
+                </div>
+                
+                <!-- Web Development Tab -->
+                <div id="webdev" class="tab-content">
+                    <div class="curriculum-overview">
+                        <div class="curriculum-image">
+                            <img src="./static/img/WebDev.jpg" alt="Web Development">
+                        </div>
+                        <div class="curriculum-details">
+                            <div class="age-mapping">
+                                <h3>Age Group Mapping</h3>
+                                <table class="age-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Age Group</th>
+                                            <th>Curriculum Track</th>
+                                            <th>Learning Style</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>9-11 years</td>
+                                            <td>HTML/CSS Basics</td>
+                                            <td>Creative, Visual Building</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12-14 years</td>
+                                            <td>HTML/CSS + JavaScript</td>
+                                            <td>Interactive Websites</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15-18 years</td>
+                                            <td>Full Stack Basics</td>
+                                            <td>Complete Web Applications</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="framework-info">
+                                <h3>Framework & Tools</h3>
+                                <div class="framework-details">
+                                    <div class="framework-item">
+                                        <div class="framework-icon">H</div>
+                                        <div class="framework-text">
+                                            <h4>HTML5</h4>
+                                            <p>Website structure and content</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">C</div>
+                                        <div class="framework-text">
+                                            <h4>CSS3</h4>
+                                            <p>Styling and visual design</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">J</div>
+                                        <div class="framework-text">
+                                            <h4>JavaScript</h4>
+                                            <p>Interactive web features</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">B</div>
+                                        <div class="framework-text">
+                                            <h4>Bootstrap</h4>
+                                            <p>Responsive design framework</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum-breakdown">
+                        <h3>12-Lesson Curriculum Breakdown</h3>
+                        <div class="lesson-grid">
+                            <div class="lesson-card">
+                                <div class="lesson-number">1</div>
+                                <h4>Web Basics & HTML Structure</h4>
+                                <p>Understanding how the web works</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">2</div>
+                                <h4>HTML Tags & Semantics</h4>
+                                <p>Building proper website structure</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">3</div>
+                                <h4>CSS Styling Fundamentals</h4>
+                                <p>Colors, fonts, and basic layouts</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">4</div>
+                                <h4>CSS Box Model & Layout</h4>
+                                <p>Margin, padding, and positioning</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">5</div>
+                                <h4>Navigation & Multi-page Sites</h4>
+                                <p>Creating linked web pages</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">6</div>
+                                <h4>Responsive Design with Bootstrap</h4>
+                                <p>Making sites work on all devices</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">7</div>
+                                <h4>JavaScript Basics</h4>
+                                <p>Adding interactivity to websites</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">8</div>
+                                <h4>DOM Manipulation</h4>
+                                <p>Changing page content with code</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">9</div>
+                                <h4>Forms & User Input</h4>
+                                <p>Creating interactive forms</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">10</div>
+                                <h4>Web Animations</h4>
+                                <p>Adding motion and transitions</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">11</div>
+                                <h4>Website Deployment</h4>
+                                <p>Making sites live on the internet</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">12</div>
+                                <h4>Portfolio Website Development</h4>
+                                <p>Building a complete personal website</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="capstone-project">
+                        <h3>Capstone Project</h3>
+                        <p>Students build a fully responsive personal portfolio website showcasing their projects and skills. The website includes multiple pages, interactive features, and is deployed live on the internet for sharing with friends and family.</p>
+                    </div>
+                </div>
+                
+                <!-- Game Development Tab -->
+                <div id="gamedev" class="tab-content">
+                    <div class="curriculum-overview">
+                        <div class="curriculum-image">
+                            <img src="./static/img/GameDev.jpg" alt="Game Development">
+                        </div>
+                        <div class="curriculum-details">
+                            <div class="age-mapping">
+                                <h3>Age Group Mapping</h3>
+                                <table class="age-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Age Group</th>
+                                            <th>Curriculum Track</th>
+                                            <th>Learning Style</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>6-11 years</td>
+                                            <td>Scratch Game Development</td>
+                                            <td>Visual, Story-based</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12-14 years</td>
+                                            <td>Unity 2D Game Development</td>
+                                            <td>Visual Scripting → C#</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15-18 years</td>
+                                            <td>Unity 3D Game Development</td>
+                                            <td>C# Programming</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="framework-info">
+                                <h3>Framework & Tools</h3>
+                                <div class="framework-details">
+                                    <div class="framework-item">
+                                        <div class="framework-icon">S</div>
+                                        <div class="framework-text">
+                                            <h4>Scratch (MIT)</h4>
+                                            <p>Visual game creation for beginners</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">U</div>
+                                        <div class="framework-text">
+                                            <h4>Unity Game Engine</h4>
+                                            <p>Professional 2D/3D game development</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">C#</div>
+                                        <div class="framework-text">
+                                            <h4>C# Programming</h4>
+                                            <p>Game logic and mechanics</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum-breakdown">
+                        <h3>12-Lesson Curriculum Breakdown</h3>
+                        <div class="lesson-grid">
+                            <div class="lesson-card">
+                                <div class="lesson-number">1</div>
+                                <h4>Game Design Principles</h4>
+                                <p>Understanding what makes games fun</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">2</div>
+                                <h4>Game Engine Basics</h4>
+                                <p>Navigating the development environment</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">3</div>
+                                <h4>Character & Environment Design</h4>
+                                <p>Creating game assets</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">4</div>
+                                <h4>Player Controls & Movement</h4>
+                                <p>Making characters respond to input</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">5</div>
+                                <h4>Game Physics & Collisions</h4>
+                                <p>Realistic movement and interactions</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">6</div>
+                                <h4>Scoring & Game State</h4>
+                                <p>Tracking progress and win conditions</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">7</div>
+                                <h4>Enemy AI & Behavior</h4>
+                                <p>Creating intelligent opponents</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">8</div>
+                                <h4>Power-ups & Game Mechanics</h4>
+                                <p>Adding special abilities and features</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">9</div>
+                                <h4>Level Design</h4>
+                                <p>Creating engaging game worlds</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">10</div>
+                                <h4>Audio & Visual Effects</h4>
+                                <p>Enhancing the gaming experience</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">11</div>
+                                <h4>Game Polish & Testing</h4>
+                                <p>Bug fixing and quality improvement</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">12</div>
+                                <h4>Game Publishing</h4>
+                                <p>Sharing games with others</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="capstone-project">
+                        <h3>Capstone Project</h3>
+                        <p>Students design and develop a complete playable game with multiple levels, scoring systems, enemy AI, and polished visuals. The game includes a start screen, gameplay mechanics, and an end screen, ready to be shared with friends and family.</p>
+                    </div>
+                </div>
+                
+                <!-- AI & ML Tab -->
+                <div id="aiml" class="tab-content">
+                    <div class="curriculum-overview">
+                        <div class="curriculum-image">
+                            <img src="./static/img/Ai%26ML.jpg" alt="AI & Machine Learning">
+                        </div>
+                        <div class="curriculum-details">
+                            <div class="age-mapping">
+                                <h3>Age Group Mapping</h3>
+                                <table class="age-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Age Group</th>
+                                            <th>Curriculum Track</th>
+                                            <th>Learning Style</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>12-14 years</td>
+                                            <td>AI Concepts with Python</td>
+                                            <td>Visual Learning → Code</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15-18 years</td>
+                                            <td>Machine Learning Fundamentals</td>
+                                            <td>Project-based Learning</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="framework-info">
+                                <h3>Framework & Tools</h3>
+                                <div class="framework-details">
+                                    <div class="framework-item">
+                                        <div class="framework-icon">P</div>
+                                        <div class="framework-text">
+                                            <h4>Python</h4>
+                                            <p>Primary programming language for AI</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">TM</div>
+                                        <div class="framework-text">
+                                            <h4>Teachable Machine</h4>
+                                            <p>Google's visual AI training tool</p>
+                                        </div>
+                                    </div>
+                                    <div class="framework-item">
+                                        <div class="framework-icon">SK</div>
+                                        <div class="framework-text">
+                                            <h4>Scikit-learn</h4>
+                                            <p>Simple ML algorithms for beginners</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum-breakdown">
+                        <h3>12-Lesson Curriculum Breakdown</h3>
+                        <div class="lesson-grid">
+                            <div class="lesson-card">
+                                <div class="lesson-number">1</div>
+                                <h4>What is Artificial Intelligence?</h4>
+                                <p>Understanding AI in everyday life</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">2</div>
+                                <h4>Python for AI Basics</h4>
+                                <p>Essential programming skills</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">3</div>
+                                <h4>Data & Patterns</h4>
+                                <p>How computers learn from information</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">4</div>
+                                <h4>Visual AI with Teachable Machine</h4>
+                                <p>Training computers to recognize images</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">5</div>
+                                <h4>Sound Recognition AI</h4>
+                                <p>Teaching computers to understand audio</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">6</div>
+                                <h4>Pose Detection</h4>
+                                <p>AI that understands body movements</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">7</div>
+                                <h4>Machine Learning Algorithms</h4>
+                                <p>Simple prediction models</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">8</div>
+                                <h4>Training & Testing Models</h4>
+                                <p>How AI learns from data</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">9</div>
+                                <h4>AI Ethics & Responsibility</h4>
+                                <p>Understanding bias and fairness</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">10</div>
+                                <h4>Building AI Applications</h4>
+                                <p>Creating useful AI tools</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">11</div>
+                                <h4>Natural Language Processing</h4>
+                                <p>AI that understands text</p>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="lesson-number">12</div>
+                                <h4>AI Project Development</h4>
+                                <p>Complete AI solution building</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="capstone-project">
+                        <h3>Capstone Project</h3>
+                        <p>Students develop a complete AI-powered application that solves a real-world problem. This could include an image classifier, smart assistant, or predictive tool, accompanied by an ethical considerations report discussing the responsible use of their AI solution.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -191,25 +770,25 @@
             </div>
             <div class="trust-grid">
                 <div class="trust-item">
-                    <div class="trust-icon">🎯</div>
+                    <div class="trust-icon" data-icon="projects"></div>
                     <h4>Real Projects</h4>
                     <p>Not just tutorials—kids build complete, shareable creations</p>
                 </div>
                 <div class="trust-item">
-                    <div class="trust-icon">🛠️</div>
+                    <div class="trust-icon" data-icon="tools"></div>
                     <h4>Modern Tools</h4>
                     <p>Professional developer platforms adapted for young learners</p>
                 </div>
                 <div class="trust-item">
-                    <div class="trust-icon">📚</div>
+                    <div class="trust-icon" data-icon="curriculum"></div>
                     <h4>Structured Curriculum</h4>
                     <p>Clear progression from fundamentals to advanced concepts</p>
                 </div>
                 <div class="trust-item">
-                    <div class="trust-icon">📈</div>
+                    <div class="trust-icon" data-icon="outcomes"></div>
                     <h4>Skill-Based Outcomes</h4>
                     <p>Measurable progress with tangible project milestones</p>
-                </div>
+                </div> 
             </div>
         </div>
     </section>
@@ -260,19 +839,24 @@
             </div>
             <div class="card-grid">
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(58, 134, 255, 0.1);">🤝</div>
+                    <div class="card-icon" data-icon="collaborate" style="background: rgba(58, 134, 255, 0.1);"></div>
                     <h3>Collaborate</h3>
                     <p>Work together on projects and learn from each other's creativity</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(176, 255, 54, 0.1);">🌟</div>
+                    <div class="card-icon" data-icon="share" style="background: rgba(176, 255, 54, 0.1);"></div>
                     <h3>Share Creations</h3>
                     <p>Showcase projects and get feedback from peers and mentors</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(131, 56, 236, 0.1);">🚀</div>
+                    <div class="card-icon" data-icon="grow" style="background: rgba(131, 56, 236, 0.1);"></div>
                     <h3>Grow Together</h3>
                     <p>Celebrate achievements and inspire each other to reach new heights</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" data-icon="innovate" style="background: rgba(56, 170, 236, 0.1);"></div>
+                    <h3>Innvovate</h3>
+                    <p>Build software solutions that solves world wide problems</p>
                 </div>
             </div>
         </div>
@@ -334,10 +918,9 @@
 
     <!-- WhatsApp Widget -->
     <a href="https://wa.me/254711998565" target="_blank" class="whatsapp-widget" title="Contact us on WhatsApp">
-        <span class="fas fa-whatsapp"></span>
+        <i class="fab fa-whatsapp whatsapp-icon"></i>
         <span class="whatsapp-text">+254 711 998 565</span>
     </a>
-
     <script src="./static/js/main.js"></script>
      <script>
         
