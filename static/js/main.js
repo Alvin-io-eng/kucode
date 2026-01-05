@@ -1,0 +1,102 @@
+let currentSlide = 0;
+let isTransitioning = false;
+let slidesPerView = 1;
+
+function updateSlidesPerView() {
+    const wrapper = document.querySelector('.testimonial-carousel-wrapper');
+    const width = window.innerWidth;
+    
+    if (width >= 1024) {
+        slidesPerView = 3;
+    } else if (width >= 768) {
+        slidesPerView = 2;
+    } else {
+        slidesPerView = 1;
+    }
+    
+    // Update the data attribute for CSS if needed
+    wrapper.setAttribute('data-slides-per-view', slidesPerView);
+}
+
+function moveCarousel(direction) {
+    if (isTransitioning) return;
+    
+    const carousel = document.querySelector('.testimonial-carousel');
+    const slides = document.querySelectorAll('.testimonial');
+    const totalSlides = slides.length;
+    
+    isTransitioning = true;
+    
+    // Calculate new slide index
+    let newSlide = currentSlide + direction;
+    
+    // Handle boundaries - stop at edges instead of looping
+    if (newSlide < 0) {
+        newSlide = 0;
+    } else if (newSlide > totalSlides - slidesPerView) {
+        newSlide = totalSlides - slidesPerView;
+    }
+    
+    currentSlide = newSlide;
+    
+    // Calculate translation
+    const slideWidthPercentage = 100 / slidesPerView;
+    const gapPercentage = (24 / carousel.parentElement.offsetWidth) * 100;
+    const totalSlideWidth = slideWidthPercentage + (gapPercentage / slidesPerView);
+    const translateValue = currentSlide * totalSlideWidth;
+    
+    carousel.style.transform = `translateX(-${translateValue}%)`;
+    
+    // Re-enable interaction after transition
+    setTimeout(() => {
+        isTransitioning = false;
+    }, 600);
+}
+
+// Initialize
+updateSlidesPerView();
+
+// Update on resize
+let resizeTimeout;
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+        updateSlidesPerView();
+        // Reset to first slide on resize for better UX
+        currentSlide = 0;
+        document.querySelector('.testimonial-carousel').style.transform = 'translateX(0)';
+    }, 250);
+});
+
+// Auto-rotate
+let autoRotate = setInterval(() => {
+    const slides = document.querySelectorAll('.testimonial');
+    const totalSlides = slides.length;
+    
+    if (currentSlide < totalSlides - slidesPerView) {
+        moveCarousel(1);
+    } else {
+        // Go back to start
+        currentSlide = -1; // Will become 0 after moveCarousel(1)
+        moveCarousel(1);
+    }
+}, 6000);
+
+// Pause auto-rotate on hover
+const carouselWrapper = document.querySelector('.testimonial-carousel-wrapper');
+carouselWrapper.addEventListener('mouseenter', () => {
+    clearInterval(autoRotate);
+});
+carouselWrapper.addEventListener('mouseleave', () => {
+    autoRotate = setInterval(() => {
+        const slides = document.querySelectorAll('.testimonial');
+        const totalSlides = slides.length;
+        
+        if (currentSlide < totalSlides - slidesPerView) {
+            moveCarousel(1);
+        } else {
+            currentSlide = -1;
+            moveCarousel(1);
+        }
+    }, 6000);
+});
