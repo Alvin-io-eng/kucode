@@ -1195,3 +1195,387 @@ footer {
     width: 48px;
     height: 48px;
 }
+
+/* FAQ Section */
+.faq-section {
+    background: linear-gradient(135deg, rgba(131, 56, 236, 0.05) 0%, rgba(58, 134, 255, 0.05) 100%);
+}
+
+.faq-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--white);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    box-shadow: 0 8px 30px rgba(58, 134, 255, 0.15);
+}
+
+.faq-question {
+    padding: 24px 32px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--dark-charcoal);
+    background: var(--white);
+    border-bottom: 2px solid transparent;
+}
+
+.faq-question:hover {
+    color: var(--kucode-blue);
+}
+
+.faq-question.active {
+    color: var(--kucode-blue);
+    border-bottom: 2px solid var(--kucode-blue);
+}
+
+.faq-toggle {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+    color: var(--kucode-blue);
+}
+
+.faq-question.active .faq-toggle {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    padding: 0 32px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    color: #666;
+    line-height: 1.6;
+}
+
+.faq-answer.active {
+    padding: 0 32px 32px 32px;
+    max-height: 500px;
+}
+
+/* About Us Section */
+.about-section {
+    background: var(--white);
+}
+
+.about-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.about-header h2 {
+    color: var(--dark-charcoal);
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.about-header p {
+    color: #666;
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.mission-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 80px;
+}
+
+.mission-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-top: 4px solid transparent;
+}
+
+.mission-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(58, 134, 255, 0.15);
+}
+
+.mission-card:nth-child(1) {
+    border-top-color: var(--kucode-blue);
+}
+
+.mission-card:nth-child(2) {
+    border-top-color: var(--electric-lime);
+}
+
+.mission-card:nth-child(3) {
+    border-top-color: var(--warm-purple);
+}
+
+.mission-icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+    height: 80px;
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+}
+
+.mission-card:nth-child(1) .mission-icon {
+    background: rgba(58, 134, 255, 0.1);
+    color: var(--kucode-blue);
+}
+
+.mission-card:nth-child(2) .mission-icon {
+    background: rgba(176, 255, 54, 0.1);
+    color: var(--electric-lime);
+}
+
+.mission-card:nth-child(3) .mission-icon {
+    background: rgba(131, 56, 236, 0.1);
+    color: var(--warm-purple);
+}
+
+.mission-card h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: var(--dark-charcoal);
+}
+
+.mission-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Team Section */
+.team-section {
+    margin-bottom: 80px;
+}
+
+.team-section h3 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 48px;
+    color: var(--dark-charcoal);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.team-member {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(58, 134, 255, 0.15);
+}
+
+.member-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+.member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.team-member:hover .member-image img {
+    transform: scale(1.05);
+}
+
+.member-info {
+    padding: 32px;
+}
+
+.member-name {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--dark-charcoal);
+}
+
+.member-role {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--kucode-blue);
+    margin-bottom: 16px;
+    display: block;
+}
+
+.member-bio {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.member-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.skill-tag {
+    background: rgba(58, 134, 255, 0.1);
+    color: var(--kucode-blue);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Story Section */
+.story-section {
+    background: linear-gradient(135deg, rgba(58, 134, 255, 0.05), rgba(176, 255, 54, 0.05));
+    border-radius: 30px;
+    padding: 60px;
+    margin-top: 60px;
+}
+
+.story-section h3 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 32px;
+    color: var(--dark-charcoal);
+}
+
+.story-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.story-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.story-text p {
+    margin-bottom: 24px;
+}
+
+.story-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.stat-item {
+    text-align: center;
+    background: var(--white);
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--kucode-blue);
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 16px;
+    color: #666;
+    font-weight: 600;
+}
+
+/* Responsive Styles for FAQ & About */
+@media (max-width: 1024px) {
+    .team-grid,
+    .mission-values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .story-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .story-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-question {
+        padding: 20px 24px;
+        font-size: 16px;
+    }
+    
+    .faq-answer {
+        padding: 0 24px;
+    }
+    
+    .faq-answer.active {
+        padding: 0 24px 24px 24px;
+    }
+    
+    .mission-values,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .story-section {
+        padding: 40px 24px;
+    }
+    
+    .story-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .member-image {
+        height: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    .faq-question {
+        padding: 16px 20px;
+    }
+    
+    .mission-card {
+        padding: 32px 24px;
+    }
+    
+    .member-info {
+        padding: 24px;
+    }
+    
+    .stat-number {
+        font-size: 36px;
+    }
+}

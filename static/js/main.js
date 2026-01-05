@@ -139,3 +139,40 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+// FAQ Accordion Functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            const answer = question.nextElementSibling;
+            const toggle = question.querySelector('.faq-toggle');
+            
+            // Close other open items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.querySelector('.faq-question').classList.remove('active');
+                    item.querySelector('.faq-answer').classList.remove('active');
+                    item.querySelector('.faq-toggle').textContent = '+';
+                }
+            });
+            
+            // Toggle current item
+            question.classList.toggle('active');
+            answer.classList.toggle('active');
+            
+            // Change toggle symbol
+            if (question.classList.contains('active')) {
+                toggle.textContent = '−';
+            } else {
+                toggle.textContent = '+';
+            }
+        });
+    });
+    
+    // Open first FAQ by default
+    if (faqQuestions.length > 0) {
+        faqQuestions[0].click();
+    }
+});
