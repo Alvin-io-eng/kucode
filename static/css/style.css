@@ -5,19 +5,48 @@
 }
 
 :root {
-    --kucode-blue: #3A86FF;
-    --electric-lime: #B0FF36;
-    --neon-cyan: #00F5FF;
-    --warm-purple: #8338EC;
-    --sunset-orange: #FB5607;
+    --dark-gray-blue: #1e2a38; /* primary dark background */
+    --azure: #3a7ca5;        /* secondary highlight */
+    --orange: #cf6245;       /* accent color */
+    --light-blue: #e1e8f1;   /* light backgrounds */
+    --light-orange: #efd5c9; /* light accent */
     --white: #FFFFFF;
     --dark-charcoal: #1A1A2E;
+    
+    /* Semantic Light Mode Variables */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FFFFFF;
+    --text-primary: #1A1A2E;
+    --text-secondary: #666666;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --overlay-light: rgba(255, 255, 255, 0.25);
+    --overlay-medium: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="dark"] {
+    --dark-gray-blue: #0f1419; /* darker background */
+    --azure: #4a9cc5;        /* lighter azure for dark mode */
+    --orange: #ff7a5c;       /* lighter orange for dark mode */
+    --light-blue: #2a3a4a;   /* light blue for dark backgrounds */
+    --light-orange: #5a4a3a; /* light orange for dark backgrounds */
+    --white: #F5F5F5;        /* off-white for text */
+    --dark-charcoal: #E0E0E0;/* light text color */
+    
+    /* Semantic Dark Mode Variables */
+    --bg-primary: #0f1419;
+    --bg-secondary: #1a2633;
+    --text-primary: #E0E0E0;
+    --text-secondary: #B0B0B0;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --overlay-light: rgba(15, 20, 25, 0.25);
+    --overlay-medium: rgba(15, 20, 25, 0.2);
 }
 
 body {
     font-family: 'Inter', sans-serif;
-    color: var(--dark-charcoal);
-    background: var(--white);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    transition: background 0.3s ease, color 0.3s ease;
     overflow-x: hidden;
 }
 
@@ -34,7 +63,7 @@ h1, h2, h3, h4 {
 
 /* Header */
 header {
-    background: var(--white);
+    background: var(--bg-secondary);
     padding: 20px 0;
     box-shadow: 0 2px 12px rgba(58, 134, 255, 0.08);
     position: sticky;
@@ -51,7 +80,7 @@ nav {
 .logo {
     font-size: 28px;
     font-weight: 700;
-    color: var(--kucode-blue);
+    color: var(--azure);
     font-family: 'Poppins', sans-serif;
 }
 
@@ -69,7 +98,7 @@ nav {
 }
 
 .nav-links a:hover {
-    color: var(--kucode-blue);
+    color: var(--azure);
 }
 
 .btn {
@@ -85,25 +114,48 @@ nav {
 }
 
 .btn-primary {
-    background: var(--kucode-blue);
+    background: var(--azure);
     color: var(--white);
-    box-shadow: 0 4px 16px rgba(58, 134, 255, 0.3);
+    box-shadow: 0 4px 16px rgba(58, 124, 165, 0.3);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(58, 134, 255, 0.4);
+    box-shadow: 0 8px 24px rgba(58, 124, 165, 0.4);
 }
 
 .btn-secondary {
-    background: var(--electric-lime);
+    background: var(--orange);
     color: var(--dark-charcoal);
-    box-shadow: 0 4px 16px rgba(176, 255, 54, 0.3);
+    box-shadow: 0 4px 16px rgba(207, 98, 69, 0.3);
 }
 
 .btn-secondary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(176, 255, 54, 0.4);
+    box-shadow: 0 8px 24px rgba(207, 98, 69, 0.4);
+}
+
+/* Dark Mode Toggle */
+#theme-toggle {
+    background: transparent;
+    border: 2px solid var(--azure);
+    color: var(--azure);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    margin-left: 16px;
+}
+
+#theme-toggle:hover {
+    background: var(--azure);
+    color: var(--white);
+    transform: rotate(20deg);
 }
 
 /* Hero Section */
@@ -134,7 +186,7 @@ nav {
 }
 
 .hero h1 .highlight {
-    background: linear-gradient(135deg, var(--kucode-blue), var(--warm-purple));
+    background: linear-gradient(135deg, var(--azure), var(--orange));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -142,7 +194,7 @@ nav {
 
 .hero p {
     font-size: 22px;
-    color:var(--kucode-blue);
+    color:var(--azure);
     margin-bottom: 40px;
     max-width: 700px;
     margin-left: auto;
@@ -174,7 +226,7 @@ nav {
 .shape1 {
     width: 140px;
     height: 140px;
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--overlay-light);
     top: 5%;
     left: 5%;
     border-radius: 50%;
@@ -194,7 +246,7 @@ nav {
 .shape3 {
     width: 100px;
     height: 100px;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--overlay-medium);
     bottom: 10%;
     left: 12%;
     border-radius: 50%;
@@ -281,7 +333,7 @@ section {
 
 .section-header p {
     font-size: 18px;
-    color: #666;
+    color: var(--text-secondary);
     max-width: 600px;
     margin: 0 auto;
 }
@@ -304,7 +356,7 @@ section {
 }
 
 .build-card {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 12px;
     box-shadow: 0 8px 30px rgba(10, 20, 40, 0.06);
     overflow: hidden;
@@ -343,7 +395,7 @@ section {
 }
 
 .muted {
-    color: #666;
+    color: var(--text-secondary);
     font-size: 15px;
     margin: 0 20px 12px;
 }
@@ -351,7 +403,7 @@ section {
 .build-features {
     list-style: none;
     padding: 0 20px 16px 20px;
-    color: #555;
+    color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -374,7 +426,7 @@ section {
 
 .learn-more {
     margin: 0 20px 20px 20px;
-    color: var(--kucode-blue);
+    color: var(--azure);
     font-weight: 600;
     text-decoration: none;
     align-self: flex-start;
@@ -391,7 +443,7 @@ section {
 
 /* Card Styles - UPDATED */
 .card {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 20px;
     padding: 32px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
@@ -410,14 +462,14 @@ section {
     left: 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, var(--kucode-blue), var(--neon-cyan));
+    background: linear-gradient(90deg, var(--azure), var(--light-blue));
     transform: scaleX(0);
     transition: transform 0.3s;
 }
 
 .card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 32px rgba(58, 134, 255, 0.2);
+    box-shadow: 0 12px 32px rgba(58, 124, 165, 0.2);
 }
 
 .card:hover::before {
@@ -438,44 +490,44 @@ section {
 
 /* Specific icon colors for Learning Paths */
 .card-icon[data-icon="fundamentals"] {
-    color: var(--kucode-blue);
-    background: rgba(58, 134, 255, 0.1);
+    color: var(--azure);
+    background: rgba(58, 124, 165, 0.1);
 }
 
 .card-icon[data-icon="gamedev"] {
-    color: var(--neon-cyan);
-    background: rgba(0, 245, 255, 0.1);
+    color: var(--light-blue);
+    background: rgba(225, 232, 241, 0.1);
 }
 
 .card-icon[data-icon="ai"] {
-    color: var(--electric-lime);
-    background: rgba(176, 255, 54, 0.1);
+    color: var(--orange);
+    background: rgba(207, 98, 69, 0.1);
 }
 
 .card-icon[data-icon="webdev"] {
-    color: var(--sunset-orange);
-    background: rgba(251, 86, 7, 0.1);
+    color: var(--dark-gray-blue);
+    background: rgba(30, 42, 56, 0.1);
 }
 
 /* Specific icon colors for Community section */
 .card-icon[data-icon="collaborate"] {
-    color: var(--kucode-blue);
-    background: rgba(58, 134, 255, 0.1);
+    color: var(--azure);
+    background: rgba(58, 124, 165, 0.1);
 }
 
 .card-icon[data-icon="share"] {
-    color: var(--electric-lime);
-    background: rgba(176, 255, 54, 0.1);
+    color: var(--orange);
+    background: rgba(207, 98, 69, 0.1);
 }
 
 .card-icon[data-icon="grow"] {
-    color: var(--warm-purple);
-    background: rgba(131, 56, 236, 0.1);
+    color: var(--dark-gray-blue);
+    background: rgba(30, 42, 56, 0.1);
 }
 
 .card-icon[data-icon="innovate"] {
-    color: var(--neon-cyan);
-    background: rgba(56, 170, 236, 0.1);
+    color: var(--light-blue);
+    background: rgba(225, 232, 241, 0.1);
 }
 
 .card h3 {
@@ -485,7 +537,7 @@ section {
 }
 
 .card p {
-    color: #666;
+    color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 0;
     flex-grow: 1;
@@ -513,12 +565,12 @@ section {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--electric-lime), var(--kucode-blue), var(--warm-purple));
+    background: linear-gradient(90deg, var(--orange), var(--azure), var(--dark-gray-blue));
     transform: translateY(-50%);
 }
 
 .timeline-item {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 20px;
     padding: 24px;
     width: 250px;
@@ -531,7 +583,7 @@ section {
 .timeline-item h4 {
     font-size: 20px;
     margin-bottom: 8px;
-    color: var(--kucode-blue);
+    color: var(--azure);
 }
 
 /* Trust Section - UPDATED FOR 4 CARDS */
@@ -543,7 +595,7 @@ section {
 .trust-item {
     text-align: center;
     padding: 24px;
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 20px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
     transition: all 0.3s;
@@ -555,7 +607,7 @@ section {
 
 .trust-item:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 32px rgba(58, 134, 255, 0.2);
+    box-shadow: 0 12px 32px rgba(58, 124, 165, 0.2);
 }
 
 .trust-icon {
@@ -569,19 +621,19 @@ section {
 
 /* Trust section specific icon colors */
 .trust-icon[data-icon="projects"] {
-    color: var(--kucode-blue);
+    color: var(--azure);
 }
 
 .trust-icon[data-icon="tools"] {
-    color: var(--warm-purple);
+    color: var(--dark-gray-blue);
 }
 
 .trust-icon[data-icon="curriculum"] {
-    color: var(--sunset-orange);
+    color: var(--orange);
 }
 
 .trust-icon[data-icon="outcomes"] {
-    color: var(--electric-lime);
+    color: var(--light-orange);
 }
 
 .trust-item h4 {
@@ -591,7 +643,7 @@ section {
 }
 
 .trust-item p {
-    color: #666;
+    color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 0;
     flex-grow: 1;
@@ -599,7 +651,8 @@ section {
 
 /* Testimonials */
 .testimonials {
-    background: var(--white);
+    /* use secondary background so dark mode handles it correctly */
+    background: var(--bg-secondary);
 }
 
 .testimonial-carousel-wrapper {
@@ -616,17 +669,17 @@ section {
 }
 
 .testimonial {
-    background: linear-gradient(135deg, rgba(58, 134, 255, 0.05), rgba(176, 255, 54, 0.05));
+    background: linear-gradient(135deg, rgba(58, 124, 165, 0.05), rgba(207, 98, 69, 0.05));
     border-radius: 20px;
     padding: 32px;
-    border-left: 4px solid var(--kucode-blue);
+    border-left: 4px solid var(--azure);
     flex: 0 0 100%;
     min-width: 0;
     box-sizing: border-box;
 }
 
 .carousel-btn {
-    background: var(--kucode-blue);
+    background: var(--azure);
     color: var(--white);
     border: none;
     width: 48px;
@@ -642,12 +695,12 @@ section {
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
-    box-shadow: 0 4px 16px rgba(58, 134, 255, 0.3);
+    box-shadow: 0 4px 16px rgba(58, 124, 165, 0.3);
 }
 
 .carousel-btn:hover {
     transform: translateY(-50%) scale(1.1);
-    box-shadow: 0 8px 24px rgba(58, 134, 255, 0.4);
+    box-shadow: 0 8px 24px rgba(58, 124, 165, 0.4);
 }
 
 .carousel-btn-prev {
@@ -661,7 +714,7 @@ section {
 .testimonial-type {
     font-size: 14px;
     font-weight: 600;
-    color: var(--kucode-blue);
+    color: var(--azure);
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 12px;
@@ -670,7 +723,7 @@ section {
 .testimonial-text {
     font-size: 16px;
     line-height: 1.6;
-    color: #555;
+    color: var(--text-secondary);
     margin-bottom: 16px;
 }
 
@@ -712,7 +765,7 @@ section {
 
 /* Curriculum Tabs Section */
 .curriculum-tabs-section {
-    background: linear-gradient(135deg, rgba(58, 134, 255, 0.03) 0%, rgba(176, 255, 54, 0.03) 100%);
+    background: linear-gradient(135deg, rgba(58, 124, 165, 0.03) 0%, rgba(207, 98, 69, 0.03) 100%);
 }
 
 .tabs-container {
@@ -726,14 +779,14 @@ section {
     flex-wrap: wrap;
     gap: 16px;
     margin-bottom: 40px;
-    border-bottom: 2px solid rgba(58, 134, 255, 0.1);
+    border-bottom: 2px solid rgba(58, 124, 165, 0.1);
     padding-bottom: 20px;
 }
 
 .tab-btn {
     background: transparent;
-    border: 2px solid var(--kucode-blue);
-    color: var(--kucode-blue);
+    border: 2px solid var(--azure);
+    color: var(--azure);
     padding: 12px 32px;
     border-radius: 12px;
     font-family: 'Poppins', sans-serif;
@@ -745,14 +798,14 @@ section {
 }
 
 .tab-btn:hover {
-    background: rgba(58, 134, 255, 0.1);
+    background: rgba(58, 124, 165, 0.1);
     transform: translateY(-2px);
 }
 
 .tab-btn.active {
-    background: var(--kucode-blue);
+    background: var(--azure);
     color: var(--white);
-    box-shadow: 0 4px 16px rgba(58, 134, 255, 0.3);
+    box-shadow: 0 4px 16px rgba(58, 124, 165, 0.3);
 }
 
 .tab-content {
@@ -797,14 +850,14 @@ section {
 }
 
 .age-mapping {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 16px;
     padding: 24px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .age-mapping h3 {
-    color: var(--kucode-blue);
+    color: var(--azure);
     margin-bottom: 16px;
     font-size: 20px;
 }
@@ -816,32 +869,32 @@ section {
 }
 
 .age-table th {
-    background: rgba(58, 134, 255, 0.1);
+    background: rgba(58, 124, 165, 0.1);
     padding: 12px;
     text-align: left;
     font-weight: 600;
     color: var(--dark-charcoal);
-    border-bottom: 2px solid var(--kucode-blue);
+    border-bottom: 2px solid var(--azure);
 }
 
 .age-table td {
     padding: 12px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .age-table tr:hover {
-    background: rgba(176, 255, 54, 0.05);
+    background: rgba(207, 98, 69, 0.05);
 }
 
 .framework-info {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 16px;
     padding: 24px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .framework-info h3 {
-    color: var(--warm-purple);
+    color: var(--orange);
     margin-bottom: 16px;
     font-size: 20px;
 }
@@ -857,14 +910,14 @@ section {
     align-items: center;
     gap: 12px;
     padding: 12px;
-    background: rgba(58, 134, 255, 0.05);
+    background: rgba(58, 124, 165, 0.05);
     border-radius: 12px;
 }
 
 .framework-icon {
     width: 40px;
     height: 40px;
-    background: var(--kucode-blue);
+    background: var(--azure);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -881,7 +934,7 @@ section {
 
 .framework-text p {
     font-size: 14px;
-    color: #666;
+    color: var(--text-secondary);
     line-height: 1.4;
 }
 
@@ -890,7 +943,7 @@ section {
 }
 
 .curriculum-breakdown h3 {
-    color: var(--sunset-orange);
+    color: var(--orange);
     margin-bottom: 24px;
     font-size: 20px;
 }
@@ -902,16 +955,16 @@ section {
 }
 
 .lesson-card {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 12px;
     padding: 20px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    border-left: 4px solid var(--electric-lime);
+    border-left: 4px solid var(--orange);
 }
 
 .lesson-number {
     display: inline-block;
-    background: var(--electric-lime);
+    background: var(--orange);
     color: var(--dark-charcoal);
     width: 32px;
     height: 32px;
@@ -929,14 +982,14 @@ section {
 
 .lesson-card p {
     font-size: 14px;
-    color: #666;
+    color: var(--text-secondary);
     line-height: 1.5;
 }
 
 .capstone-project {
     margin-top: 40px;
     padding: 32px;
-    background: linear-gradient(135deg, var(--kucode-blue), var(--warm-purple));
+    background: linear-gradient(135deg, var(--azure), var(--orange));
     border-radius: 20px;
     color: var(--white);
 }
@@ -954,7 +1007,7 @@ section {
 
 /* CTA Section */
 .cta-section {
-    background: linear-gradient(135deg, var(--kucode-blue), var(--warm-purple));
+    background: linear-gradient(135deg, var(--azure), var(--orange));
     color: var(--white);
     text-align: center;
     padding: 100px 0;
@@ -980,12 +1033,12 @@ section {
 }
 
 .btn-white {
-    background: var(--white);
-    color: var(--kucode-blue);
+    background: var(--bg-primary);
+    color: var(--azure);
 }
 
 .btn-white:hover {
-    background: var(--electric-lime);
+    background: var(--light-orange);
     color: var(--dark-charcoal);
 }
 
@@ -1005,7 +1058,7 @@ footer {
 
 .footer-section h4 {
     margin-bottom: 16px;
-    color: var(--electric-lime);
+    color: var(--light-orange);
 }
 
 .footer-section ul {
@@ -1023,7 +1076,7 @@ footer {
 }
 
 .footer-section a:hover {
-    color: var(--electric-lime);
+    color: var(--light-orange);
 }
 
 .footer-bottom {
@@ -1207,7 +1260,7 @@ footer {
 }
 
 .faq-item {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 16px;
     margin-bottom: 20px;
     overflow: hidden;
@@ -1229,23 +1282,23 @@ footer {
     font-weight: 600;
     font-size: 18px;
     color: var(--dark-charcoal);
-    background: var(--white);
+    background: var(--bg-secondary);
     border-bottom: 2px solid transparent;
 }
 
 .faq-question:hover {
-    color: var(--kucode-blue);
+    color: var(--azure);
 }
 
 .faq-question.active {
-    color: var(--kucode-blue);
-    border-bottom: 2px solid var(--kucode-blue);
+    color: var(--azure);
+    border-bottom: 2px solid var(--azure);
 }
 
 .faq-toggle {
     font-size: 20px;
     transition: transform 0.3s ease;
-    color: var(--kucode-blue);
+    color: var(--azure);
 }
 
 .faq-question.active .faq-toggle {
@@ -1257,7 +1310,7 @@ footer {
     max-height: 0;
     overflow: hidden;
     transition: all 0.3s ease;
-    color: #666;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 
@@ -1268,7 +1321,7 @@ footer {
 
 /* About Us Section */
 .about-section {
-    background: var(--white);
+    background: var(--bg-secondary);
 }
 
 .about-header {
@@ -1283,7 +1336,7 @@ footer {
 }
 
 .about-header p {
-    color: #666;
+    color: var(--text-secondary);
     font-size: 18px;
     max-width: 700px;
     margin: 0 auto;
@@ -1298,7 +1351,7 @@ footer {
 }
 
 .mission-card {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 20px;
     padding: 40px 32px;
     text-align: center;
@@ -1309,19 +1362,19 @@ footer {
 
 .mission-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(58, 134, 255, 0.15);
+    box-shadow: 0 20px 40px rgba(58, 124, 165, 0.15);
 }
 
 .mission-card:nth-child(1) {
-    border-top-color: var(--kucode-blue);
+    border-top-color: var(--azure);
 }
 
 .mission-card:nth-child(2) {
-    border-top-color: var(--electric-lime);
+    border-top-color: var(--orange);
 }
 
 .mission-card:nth-child(3) {
-    border-top-color: var(--warm-purple);
+    border-top-color: var(--dark-gray-blue);
 }
 
 .mission-icon {
@@ -1337,18 +1390,18 @@ footer {
 }
 
 .mission-card:nth-child(1) .mission-icon {
-    background: rgba(58, 134, 255, 0.1);
-    color: var(--kucode-blue);
+    background: rgba(58, 124, 165, 0.1);
+    color: var(--azure);
 }
 
 .mission-card:nth-child(2) .mission-icon {
-    background: rgba(176, 255, 54, 0.1);
-    color: var(--electric-lime);
+    background: rgba(207, 98, 69, 0.1);
+    color: var(--orange);
 }
 
 .mission-card:nth-child(3) .mission-icon {
-    background: rgba(131, 56, 236, 0.1);
-    color: var(--warm-purple);
+    background: rgba(30, 42, 56, 0.1);
+    color: var(--dark-gray-blue);
 }
 
 .mission-card h3 {
@@ -1358,7 +1411,7 @@ footer {
 }
 
 .mission-card p {
-    color: #666;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 
@@ -1381,7 +1434,7 @@ footer {
 }
 
 .team-member {
-    background: var(--white);
+    background: var(--bg-secondary);
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
@@ -1425,13 +1478,13 @@ footer {
 .member-role {
     font-size: 16px;
     font-weight: 600;
-    color: var(--kucode-blue);
+    color: var(--azure);
     margin-bottom: 16px;
     display: block;
 }
 
 .member-bio {
-    color: #666;
+    color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 20px;
 }
@@ -1445,8 +1498,8 @@ footer {
 }
 
 .skill-tag {
-    background: rgba(58, 134, 255, 0.1);
-    color: var(--kucode-blue);
+    background: rgba(58, 124, 165, 0.1);
+    color: var(--azure);
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
@@ -1455,7 +1508,7 @@ footer {
 
 /* Story Section */
 .story-section {
-    background: linear-gradient(135deg, rgba(58, 134, 255, 0.05), rgba(176, 255, 54, 0.05));
+    background: linear-gradient(135deg, rgba(58, 124, 165, 0.05), rgba(207, 98, 69, 0.05));
     border-radius: 30px;
     padding: 60px;
     margin-top: 60px;
@@ -1465,7 +1518,7 @@ footer {
     text-align: center;
     font-size: 36px;
     margin-bottom: 32px;
-    color: var(--dark-charcoal);
+    color: var(--text-primary);
 }
 
 .story-content {
@@ -1478,7 +1531,7 @@ footer {
 .story-text {
     font-size: 18px;
     line-height: 1.8;
-    color: #555;
+    color: var(--text-secondary);
 }
 
 .story-text p {
@@ -1493,7 +1546,7 @@ footer {
 
 .stat-item {
     text-align: center;
-    background: var(--white);
+    background: var(--bg-secondary);
     padding: 30px 20px;
     border-radius: 20px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -1502,14 +1555,14 @@ footer {
 .stat-number {
     font-size: 48px;
     font-weight: 700;
-    color: var(--kucode-blue);
+    color: var(--accent-1);
     margin-bottom: 8px;
     line-height: 1;
 }
 
 .stat-label {
     font-size: 16px;
-    color: #666;
+    color: var(--text-secondary);
     font-weight: 600;
 }
 
@@ -1578,4 +1631,363 @@ footer {
     .stat-number {
         font-size: 36px;
     }
+}
+
+/* Dark Mode Specific Styles */
+[data-theme="dark"] header {
+    background: var(--dark-gray-blue);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .logo {
+    color: var(--azure);
+}
+
+[data-theme="dark"] .nav-links a {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .nav-links a:hover {
+    color: var(--azure);
+}
+
+[data-theme="dark"] #theme-toggle {
+    border-color: var(--azure);
+    color: var(--azure);
+}
+
+[data-theme="dark"] #theme-toggle:hover {
+    background: var(--azure);
+    color: var(--white);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .build-card,
+[data-theme="dark"] .trust-item,
+[data-theme="dark"] .testimonial,
+[data-theme="dark"] .mission-card,
+[data-theme="dark"] .lesson-card,
+[data-theme="dark"] .age-mapping,
+[data-theme="dark"] .framework-info {
+    background: var(--light-blue);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .card h3,
+[data-theme="dark"] .build-card h3,
+[data-theme="dark"] .mission-card h3,
+[data-theme="dark"] .lesson-card h4,
+[data-theme="dark"] .trust-item h4,
+[data-theme="dark"] .age-mapping h3,
+[data-theme="dark"] .framework-info h3 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .card p,
+[data-theme="dark"] .build-card p,
+[data-theme="dark"] .muted {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .build-features {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] section {
+    background-color: var(--dark-gray-blue);
+}
+
+[data-theme="dark"] .section-header h2 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .section-header p {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .timeline-item {
+    background: var(--light-blue);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .timeline-item h4 {
+    color: var(--azure);
+}
+
+[data-theme="dark"] .hero {
+    background-color: rgba(30, 42, 56, 0.8);
+}
+
+[data-theme="dark"] .cta-section,
+[data-theme="dark"] .capstone-project {
+    background: linear-gradient(135deg, var(--azure), var(--orange)) !important;
+}
+
+[data-theme="dark"] table {
+    background: var(--light-blue);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] th {
+    background: var(--dark-gray-blue) !important;
+    color: var(--white) !important;
+}
+
+[data-theme="dark"] td {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] input:not([type="range"]),
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background: var(--light-blue);
+    color: var(--dark-charcoal);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .story-section {
+    background: linear-gradient(135deg, rgba(58, 124, 165, 0.2), rgba(207, 98, 69, 0.2)) !important;
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .story-section h3 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .story-text {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .journey {
+    background: linear-gradient(135deg, rgba(131, 56, 236, 0.2), rgba(58, 134, 255, 0.2)) !important;
+}
+
+[data-theme="dark"] .journey h4 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .curriculum-tabs-section {
+    background: linear-gradient(135deg, rgba(58, 124, 165, 0.15), rgba(207, 98, 69, 0.15)) !important;
+}
+
+[data-theme="dark"] .curriculum-tabs-section h3 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .curriculum-overview {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .curriculum-details h3 {
+    color: var(--white);
+}
+
+[data-theme="dark"] footer {
+    background: var(--dark-gray-blue);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .stat-item {
+    background: var(--light-blue);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .stat-number {
+    color: var(--azure);
+}
+
+[data-theme="dark"] .stat-label {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .tag {
+    background: rgba(74, 156, 197, 0.2);
+    color: var(--azure);
+}
+
+[data-theme="dark"] .learn-more {
+    color: var(--azure);
+}
+
+[data-theme="dark"] .testimonial {
+    background: linear-gradient(135deg, rgba(58, 124, 165, 0.1), rgba(207, 98, 69, 0.1));
+    border-left-color: var(--azure);
+}
+
+[data-theme="dark"] .faq-question {
+    background: var(--light-blue);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .faq-question.active {
+    color: var(--azure);
+    border-bottom-color: var(--azure);
+}
+
+[data-theme="dark"] .faq-answer {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .about-section {
+    background: var(--dark-gray-blue);
+}
+
+[data-theme="dark"] .about-header h2 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .about-header p {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .mission-card h3 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .mission-card p {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .member-info {
+    background: var(--light-blue);
+}
+
+[data-theme="dark"] .member-name {
+    color: var(--dark-charcoal);
+}
+
+[data-theme="dark"] .member-role {
+    color: var(--azure);
+}
+
+[data-theme="dark"] .member-bio {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .skill-tag {
+    background: rgba(74, 156, 197, 0.2);
+    color: var(--azure);
+}
+
+[data-theme="dark"] footer {
+    background: #0a0f17;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .footer-section h4 {
+    color: var(--light-orange);
+}
+
+[data-theme="dark"] .footer-section a {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .footer-section a:hover {
+    color: var(--light-orange);
+}
+
+[data-theme="dark"] .footer-bottom {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .whatsapp-widget {
+    background: #25D366;
+}
+
+[data-theme="dark"] .whatsapp-widget:hover {
+    background: #128C7E;
+}
+
+/* Additional dark mode refinements */
+[data-theme="dark"] .hero {
+    background-color: var(--dark-gray-blue);
+}
+
+[data-theme="dark"] .hero h1 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .section-header {
+    color: var(--white);
+}
+
+[data-theme="dark"] .tabs-header {
+    border-bottom-color: rgba(74, 156, 197, 0.3);
+}
+
+[data-theme="dark"] .curriculum-image {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background: var(--light-blue);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Comprehensive dark mode text color fixes for all card sections */
+[data-theme="dark"] .build-card,
+[data-theme="dark"] .card,
+[data-theme="dark"] .mission-card,
+[data-theme="dark"] .trust-item,
+[data-theme="dark"] .lesson-card,
+[data-theme="dark"] .age-mapping,
+[data-theme="dark"] .framework-info,
+[data-theme="dark"] .timeline-item,
+[data-theme="dark"] .faq-item,
+[data-theme="dark"] .stat-item {
+    background: var(--light-blue);
+    color: var(--text-primary);
+}
+
+/* Ensure all headings in cards are bright white */
+[data-theme="dark"] .build-card h3,
+[data-theme="dark"] .card h3,
+[data-theme="dark"] .mission-card h3,
+[data-theme="dark"] .trust-item h3,
+[data-theme="dark"] .trust-item h4,
+[data-theme="dark"] .lesson-card h3,
+[data-theme="dark"] .lesson-card h4,
+[data-theme="dark"] .age-mapping h3,
+[data-theme="dark"] .framework-info h3,
+[data-theme="dark"] .timeline-item h4,
+[data-theme="dark"] .faq-item h4,
+[data-theme="dark"] .stat-item h3 {
+    color: var(--white);
+}
+
+/* Ensure all paragraphs and descriptions in cards are readable */
+[data-theme="dark"] .build-card p,
+[data-theme="dark"] .card p,
+[data-theme="dark"] .mission-card p,
+[data-theme="dark"] .trust-item p,
+[data-theme="dark"] .lesson-card p,
+[data-theme="dark"] .lesson-description,
+[data-theme="dark"] .age-mapping p,
+[data-theme="dark"] .framework-info p,
+[data-theme="dark"] .timeline-item p,
+[data-theme="dark"] .faq-answer,
+[data-theme="dark"] .stat-label,
+[data-theme="dark"] .build-illustration-description {
+    color: var(--text-primary);
+}
+
+/* Timetable legend and details text */
+[data-theme="dark"] .phase-content h3,
+[data-theme="dark"] .phase-content h4,
+[data-theme="dark"] .phase-content p,
+[data-theme="dark"] .phase-content strong {
+    color: var(--text-primary);
 }

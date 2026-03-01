@@ -7,13 +7,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./static/css/style.css">
+    <script src="./static/js/dark-mode.js" defer></script>
 </head>
 <body>
     <!-- Header -->
     <header>
         <nav class="container">
-            <div class="logo"><i class="fas fa-code" data-icon="fundamentals"></i>KuCode</div>
-            <ul class="nav-links">
+            <div class="logo"><i class="fas fa-graduation-cap"></i> Ku
+                              <!-- <i class="fas fa-code" data-icon="fundamentals"></i> --> Code</div>
+            <ul class="nav-links"> 
                 <li><a href="#courses">Courses</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#why-us">Why Us</a></li>
@@ -22,7 +24,10 @@
                  <li><a href="#faq">FAQ</a></li> 
                 <!-- <li><a href="#about">About</a></li>  -->
             </ul>
-            <a href="https://forms.gle/a7Szydx5xj35kL8K6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Enroll Now</a>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button id="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <a href="https://forms.gle/a7Szydx5xj35kL8K6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Enroll Now</a>
+            </div>
         </nav>
     </header>
 
@@ -132,7 +137,7 @@
     </section>
 
     <!-- Courses Overview -->
-    <section id="courses" style="background: rgba(58, 134, 255, 0.03);">
+    <section id="courses" style="background: rgba(58, 124, 165, 0.03);">
         <div class="container">
             <div class="section-header">
                 <h2>Learning Paths</h2>
@@ -140,28 +145,28 @@
             </div>
             <div class="card-grid">
                 <div class="card">
-                    <div class="card-icon" data-icon="fundamentals" style="background: rgba(58, 134, 255, 0.1);">
+                    <div class="card-icon" data-icon="fundamentals" style="background: rgba(58, 124, 165, 0.1);">
                         <i class="fas fa-code" data-icon="fundamentals"></i>
                     </div>
                     <h3>Programming Fundamentals</h3>
                     <p><strong>Level:</strong> Beginner<br>Learn coding basics through game creation and visual projects</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" data-icon="gamedev" style="background: rgba(0, 245, 255, 0.1);">
+                    <div class="card-icon" data-icon="gamedev" style="background: rgba(225, 232, 241, 0.1);">
                         <i class="fas fa-gamepad" data-icon="gamedev"></i>
                     </div>
                     <h3>Game Development</h3>
                     <p><strong>Level:</strong> Intermediate<br>Design complete games with physics, scoring, and multiplayer features</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" data-icon="ai" style="background: rgba(176, 255, 54, 0.1);">
+                    <div class="card-icon" data-icon="ai" style="background: rgba(207, 98, 69, 0.1);">
                         <i class="fas fa-robot" data-icon="ai"></i>
                     </div>
                     <h3>AI & Machine Learning</h3>
                     <p><strong>Level:</strong> Advanced<br>Build intelligent systems that learn and make predictions</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" data-icon="webdev" style="background: rgba(251, 86, 7, 0.1);">
+                    <div class="card-icon" data-icon="webdev" style="background: rgba(30, 42, 56, 0.1);">
                         <i class="fas fa-laptop-code" data-icon="webdev"></i>
                     </div>
                     <h3>Web Development</h3>
@@ -850,7 +855,7 @@
         </div>
     </section>
     <!-- Community Section -->
-    <section style="background: rgba(176, 255, 54, 0.05);">
+    <section style="background: rgba(207, 98, 69, 0.05);">
         <div class="container">
             <div class="section-header">
                 <h2>Join a Creative Community</h2>
@@ -858,21 +863,21 @@
             </div>
             <div class="card-grid">
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(58, 134, 255, 0.1);">
+                    <div class="card-icon" style="background: rgba(58, 124, 165, 0.1);">
                         <i class="fas fa-users" data-icon="collaborate"></i>
                     </div>
                     <h3>Collaborate</h3>
                     <p>Work together on projects and learn from each other's creativity</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(131, 56, 236, 0.1);" >
+                    <div class="card-icon" style="background: rgba(30, 42, 56, 0.1);" >
                         <i class="fas fa-share-alt" data-icon="share"></i>
                     </div>
                     <h3>Share Creations</h3>
                     <p>Showcase projects and get feedback from peers and mentors</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon" style="background: rgba(176, 255, 54, 0.1);">
+                    <div class="card-icon" style="background: rgba(207, 98, 69, 0.1);">
                         <i class="fas fa-seedling" data-icon="grow"></i>
                     </div>
                     <h3>Grow Together</h3>
@@ -982,7 +987,7 @@
     </section>
 
     <!-- About Us Section -->
-    <!-- <section id="about" class="about-section">
+    <section id="about" class="about-section">
         <div class="container">
             <div class="about-header">
                 <h2>About KuCode</h2>
@@ -1100,7 +1105,7 @@
                 </div>
             </div>
         </div>
-    </section> -->
+    </section>
 
     <!-- Final CTA -->
     <section id="enroll" class="cta-section">
